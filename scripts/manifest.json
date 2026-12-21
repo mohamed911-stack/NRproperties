@@ -1,0 +1,58 @@
+{
+  "avatar-city": {
+    "cover": "/images/projects/avatar-city/cover.webp",
+    "gallery": []
+  },
+  "selva-ganapathy": {
+    "cover": "/images/projects/selva-ganapathy/cover.webp",
+    "gallery": [
+      "/images/projects/selva-ganapathy/gallery-1.webp",
+      "/images/projects/selva-ganapathy/gallery-2.webp",
+      "/images/projects/selva-ganapathy/gallery-3.webp",
+      "/images/projects/selva-ganapathy/gallery-4.webp",
+      "/images/projects/selva-ganapathy/gallery-5.webp"
+    ]
+  },
+  "sm-garden": {
+    "cover": "/images/projects/sm-garden/cover.webp",
+    "gallery": [
+      "/images/projects/sm-garden/gallery-1.webp",
+      "/images/projects/sm-garden/gallery-2.webp",
+      "/images/projects/sm-garden/gallery-3.webp",
+      "/images/projects/sm-garden/gallery-4.webp",
+      "/images/projects/sm-garden/gallery-5.webp",
+      "/images/projects/sm-garden/gallery-6.webp",
+      "/images/projects/sm-garden/gallery-7.webp"
+    ]
+  },
+  "guduvanchery-villas": {
+    "cover": "/images/projects/guduvanchery-villas/cover.webp",
+    "gallery": [
+      "/images/projects/guduvanchery-villas/gallery-1.webp",
+      "/images/projects/guduvanchery-villas/gallery-2.webp",
+      "/images/projects/guduvanchery-villas/gallery-3.webp",
+      "/images/projects/guduvanchery-villas/gallery-4.webp",
+      "/images/projects/guduvanchery-villas/gallery-5.webp"
+    ]
+  },
+  "new-mahaa-ganapathy": {
+    "cover": "/images/projects/new-mahaa-ganapathy/cover.webp",
+    "gallery": [
+      "/images/projects/new-mahaa-ganapathy/gallery-1.webp",
+      "/images/projects/new-mahaa-ganapathy/gallery-2.webp",
+      "/images/projects/new-mahaa-ganapathy/gallery-3.webp",
+      "/images/projects/new-mahaa-ganapathy/gallery-4.webp",
+      "/images/projects/new-mahaa-ganapathy/gallery-5.webp"
+    ]
+  },
+  "vit-avenue": {
+    "cover": "/images/projects/vit-avenue/cover.webp",
+    "gallery": [
+      "/images/projects/vit-avenue/gallery-1.webp",
+      "/images/projects/vit-avenue/gallery-2.webp",
+      "/images/projects/vit-avenue/gallery-3.webp",
+      "/images/projects/vit-avenue/gallery-4.webp",
+      "/images/projects/vit-avenue/gallery-5.webp"
+    ]
+  }
+}
