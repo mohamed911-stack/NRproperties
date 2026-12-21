@@ -32,20 +32,18 @@ function normalizeProject(raw: Record<string, unknown>): Project {
 
 const fetchCachedPosters = unstable_cache(
   async (): Promise<Poster[]> => {
-    try {
-      const supabase = createPublicClient();
-      const { data, error } = await supabase
-        .from('posters')
-        .select('*')
-        .eq('is_active', true)
-        .order('sort_order', { ascending: true })
-        .order('created_at', { ascending: false });
+    const supabase = createPublicClient();
+    const { data, error } = await supabase
+      .from('posters')
+      .select('*')
+      .eq('is_active', true)
+      .order('sort_order', { ascending: true })
+      .order('created_at', { ascending: false });
 
-      if (error || !data || data.length === 0) return DEFAULT_POSTERS;
-      return data as Poster[];
-    } catch {
-      return DEFAULT_POSTERS;
+    if (error) {
+      throw new Error(error.message);
     }
+    return (data ?? []) as Poster[];
   },
   ['public-active-posters'],
   { revalidate: 60, tags: ['posters'] }
@@ -53,20 +51,18 @@ const fetchCachedPosters = unstable_cache(
 
 const fetchCachedPublishedProjects = unstable_cache(
   async (): Promise<Project[]> => {
-    try {
-      const supabase = createPublicClient();
-      const { data, error } = await supabase
-        .from('projects')
-        .select('*, project_images(*)')
-        .eq('is_published', true)
-        .order('sort_order', { ascending: true })
-        .order('created_at', { ascending: false });
+    const supabase = createPublicClient();
+    const { data, error } = await supabase
+      .from('projects')
+      .select('*, project_images(*)')
+      .eq('is_published', true)
+      .order('sort_order', { ascending: true })
+      .order('created_at', { ascending: false });
 
-      if (error || !data || data.length === 0) return DEFAULT_PROJECTS;
-      return data.map((row) => normalizeProject(row as Record<string, unknown>));
-    } catch {
-      return DEFAULT_PROJECTS;
+    if (error) {
+      throw new Error(error.message);
     }
+    return (data ?? []).map((row) => normalizeProject(row as Record<string, unknown>));
   },
   ['public-published-projects'],
   { revalidate: 60, tags: ['projects'] }
@@ -74,12 +70,20 @@ const fetchCachedPublishedProjects = unstable_cache(
 
 export async function getActivePosters(): Promise<Poster[]> {
   if (!isSupabaseConfigured()) return DEFAULT_POSTERS;
-  return fetchCachedPosters();
+  try {
+    return await fetchCachedPosters();
+  } catch {
+    return DEFAULT_POSTERS;
+  }
 }
 
 export async function getPublishedProjects(): Promise<Project[]> {
   if (!isSupabaseConfigured()) return DEFAULT_PROJECTS;
-  return fetchCachedPublishedProjects();
+  try {
+    return await fetchCachedPublishedProjects();
+  } catch {
+    return DEFAULT_PROJECTS;
+  }
 }
 
 export async function getFeaturedProjects(): Promise<Project[]> {
