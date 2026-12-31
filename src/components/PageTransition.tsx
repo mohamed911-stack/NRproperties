@@ -10,7 +10,7 @@ const SAFETY_TIMEOUT_MS = 15000;
 export function PageTransition() {
   const router = useRouter();
   const pathname = usePathname();
-  const [phase, setPhase] = useState<'idle' | 'drawing' | 'exiting'>('idle');
+  const [phase, setPhase] = useState<'idle' | 'drawing' | 'exiting'>('drawing');
   const [runId, setRunId] = useState(0);
   const minTimerRef = useRef<number | null>(null);
   const exitTimerRef = useRef<number | null>(null);
@@ -18,6 +18,7 @@ export function PageTransition() {
   const pendingPathRef = useRef<string | null>(null);
   const minElapsedRef = useRef(false);
   const routeArrivedRef = useRef(false);
+  const initialDoneRef = useRef(false);
 
   const clearTimers = () => {
     if (minTimerRef.current) window.clearTimeout(minTimerRef.current);
@@ -84,6 +85,54 @@ export function PageTransition() {
 
     waitForReady();
   };
+
+  // Play the NR logo draw animation on initial site load
+  useEffect(() => {
+    if (initialDoneRef.current) return;
+    initialDoneRef.current = true;
+
+    let minDone = false;
+    let pageLoaded = document.readyState === 'complete';
+
+    const tryExit = () => {
+      if (!minDone || !pageLoaded) return;
+      if (safetyTimerRef.current) {
+        window.clearTimeout(safetyTimerRef.current);
+        safetyTimerRef.current = null;
+      }
+      setPhase('exiting');
+      exitTimerRef.current = window.setTimeout(() => {
+        setPhase('idle');
+      }, FADE_OUT_MS);
+    };
+
+    const onLoad = () => {
+      pageLoaded = true;
+      tryExit();
+    };
+
+    if (!pageLoaded) {
+      window.addEventListener('load', onLoad, { once: true });
+    }
+
+    minTimerRef.current = window.setTimeout(() => {
+      minDone = true;
+      tryExit();
+    }, MIN_DISPLAY_MS);
+
+    safetyTimerRef.current = window.setTimeout(() => {
+      setPhase('exiting');
+      exitTimerRef.current = window.setTimeout(() => {
+        setPhase('idle');
+      }, FADE_OUT_MS);
+    }, SAFETY_TIMEOUT_MS);
+
+    return () => {
+      window.removeEventListener('load', onLoad);
+      clearTimers();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Detect when the destination pathname has mounted
   useEffect(() => {
